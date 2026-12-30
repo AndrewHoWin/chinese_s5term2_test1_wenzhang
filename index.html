@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S5 第二段大測一・古詩文精練系統</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- 頂部頁首 -->
+    <header class="site-header">
+      <div class="header-seal">大測精練</div>
+      <div class="header-text">
+        <h1>S5 第二段大測一・古詩文自測系統</h1>
+        <p class="subtitle">校本原文版 ｜ 《念奴嬌》《聲聲慢》《雨霖鈴》《燭之武退秦師》</p>
+      </div>
+    </header>
+
+    <!-- 主頁：兩大練習區 -->
+    <main id="home-view" class="view active">
+      <!-- 出題順序設定 -->
+      <section class="control-bar" aria-label="出題順序設定">
+        <div class="control-info">
+          <span class="control-label">出題順序：</span>
+          <div class="segmented-control" role="group" aria-label="順序選擇">
+            <button type="button" id="order-seq" class="seg-btn active" data-order="sequential">按課文順序</button>
+            <button type="button" id="order-rand" class="seg-btn" data-order="random">隨機打亂</button>
+          </div>
+        </div>
+        <div class="control-tip">
+          無選擇題自測・錯題自動循環至全對・退出不保留紀錄
+        </div>
+      </section>
+
+      <!-- 第一大區：單篇課文練習 -->
+      <section class="zone-section">
+        <div class="zone-header">
+          <span class="zone-badge">第一大區</span>
+          <div>
+            <h2>單篇課文專項練習</h2>
+            <p class="zone-desc">針對單篇課文逐詞精練與逐句精析，逐個擊破所有考點</p>
+          </div>
+        </div>
+
+        <div id="single-texts-grid" class="texts-grid">
+          <!-- 由 script.js 動態渲染四篇課文卡片 -->
+        </div>
+      </section>
+
+      <!-- 第二大區：四篇綜合大測 -->
+      <section class="zone-section zone-combined">
+        <div class="zone-header">
+          <span class="zone-badge badge-gold">第二大區</span>
+          <div>
+            <h2>四篇課文綜合練習</h2>
+            <p class="zone-desc">整合四篇課文全部題庫，模擬完整大測跨篇抽考</p>
+          </div>
+        </div>
+
+        <div class="combined-grid">
+          <article class="combined-card">
+            <div class="combined-card-top">
+              <span class="mode-tag tag-word">綜合詞語精練</span>
+              <span id="total-words-count" class="count-pill"></span>
+            </div>
+            <h3>四篇全部・詞語解釋與用法</h3>
+            <p>涵蓋全部實詞、重點文言虛詞、通假字、古今異義與詞類活用，在原句中高亮標示目標字詞。</p>
+            <button type="button" class="btn btn-primary btn-full" id="start-all-words">
+              開始綜合詞語精練
+            </button>
+          </article>
+
+          <article class="combined-card">
+            <div class="combined-card-top">
+              <span class="mode-tag tag-sentence">綜合整句精析</span>
+              <span id="total-sentences-count" class="count-pill"></span>
+            </div>
+            <h3>四篇全部・整句全面精析</h3>
+            <p>涵蓋四篇每一句的白話譯文、全部修辭手法、詞類活用、古今異義、通假字、文言句式（含本應語序）與重點虛詞。</p>
+            <button type="button" class="btn btn-indigo btn-full" id="start-all-sentences">
+              開始綜合整句精析
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 練習介面 -->
+    <main id="practice-view" class="view">
+      <!-- 練習頂部狀態列 -->
+      <div class="practice-topbar">
+        <div class="practice-meta">
+          <span id="session-title" class="session-title"></span>
+          <span id="session-round-badge" class="round-badge">第 1 輪</span>
+        </div>
+        <button type="button" id="btn-exit" class="btn btn-exit">退出練習</button>
+      </div>
+
+      <!-- 進度與即時統計 -->
+      <div class="progress-panel">
+        <div class="progress-stats">
+          <span>進度：<strong id="stat-progress">1 / 1</strong></span>
+          <span class="stat-ok">本輪做對：<strong id="stat-correct">0</strong></span>
+          <span class="stat-err">本輪做錯：<strong id="stat-wrong">0</strong></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 題目主卡片 -->
+      <section class="question-card">
+        <div class="question-card-header">
+          <span id="q-source-tag" class="source-tag"></span>
+          <span id="q-type-tag" class="type-tag"></span>
+        </div>
+
+        <p id="q-instruction" class="q-instruction"></p>
+
+        <div id="q-prompt-box" class="q-prompt-box"></div>
+
+        <!-- 第一階段按鈕：我做完了 -->
+        <div id="phase-thinking" class="action-area">
+          <button type="button" id="btn-reveal" class="btn btn-reveal">
+            我做完了（顯示完整答案與解釋）
+          </button>
+          <p class="shortcut-hint">提示：按 <kbd>Space</kbd> 或 <kbd>Enter</kbd> 亦可展開解答</p>
+        </div>
+
+        <!-- 第二階段：完整答案與自評 -->
+        <div id="phase-answer" class="answer-area hidden">
+          <div class="answer-divider">
+            <span>標準解答與全面解析</span>
+          </div>
+
+          <div id="answer-content" class="answer-content"></div>
+
+          <div class="judge-bar">
+            <p class="judge-prompt">對照以上完整解析後，請誠實標記本題作答情況：</p>
+            <div class="judge-buttons">
+              <button type="button" id="btn-correct" class="btn btn-correct">
+                ✓ 我做對了
+              </button>
+              <button type="button" id="btn-wrong" class="btn btn-wrong">
+                ✗ 我做錯了（加入錯題重練）
+              </button>
+            </div>
+            <p class="shortcut-hint">快捷鍵：<kbd>1</kbd> 做對了 ／ <kbd>2</kbd> 做錯了</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 輪次結算／錯題重練介面 -->
+    <main id="summary-view" class="view">
+      <section class="summary-card">
+        <div id="summary-icon" class="summary-icon"></div>
+        <h2 id="summary-title" class="summary-title"></h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+
+        <div class="summary-stats-grid">
+          <div class="summary-stat-box">
+            <span class="s-label">本輪題數</span>
+            <strong id="sum-total" class="s-val">0</strong>
+          </div>
+          <div class="summary-stat-box s-box-ok">
+            <span class="s-label">本輪做對</span>
+            <strong id="sum-correct" class="s-val">0</strong>
+          </div>
+          <div class="summary-stat-box s-box-err">
+            <span class="s-label">剩餘錯題</span>
+            <strong id="sum-wrong" class="s-val">0</strong>
+          </div>
+        </div>
+
+        <div id="wrong-preview-box" class="wrong-preview-box hidden">
+          <h3>本輪錯題清單（下一輪將只練習以下題目）：</h3>
+          <ul id="wrong-preview-list" class="wrong-preview-list"></ul>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-retry-wrong" class="btn btn-primary hidden">
+            進入錯題重練
+          </button>
+          <button type="button" id="btn-restart-all" class="btn btn-indigo">
+            重新從頭再練一次
+          </button>
+          <button type="button" id="btn-summary-exit" class="btn btn-outline">
+            退出並返回主頁（不保留錯題）
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>國風書卷自測系統・校本精準對齊版・退出即重置所有進度與錯題</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
